@@ -1,0 +1,32 @@
+[package]
+name = "robinxx_map"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95.0"
+authors = ["Dzulkifli Anwar"]
+description = "High-performance, thread-safe open-addressing hash map using Robin Hood displacement & xxHash3."
+license = "MIT"
+repository = "https://github.com/da578/robinxx_map"
+keywords = ["hashmap", "no_std", "xxhash", "robin-hood", "allocator"]
+categories = ["data-structures", "no-std"]
+
+[dependencies]
+xxhash-rust = { version = "0.8.15", features = ["xxh3"] }
+
+[dev-dependencies]
+criterion = { version = "0.8.2", default-features = false }
+proptest = "1.11.0"
+hashbrown = "0.17.1"
+
+[[bench]]
+name = "benchmarks"
+harness = false
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+missing_panics_doc = "warn"
+module_name_repetitions = "allow"
